@@ -9,6 +9,7 @@ on:
       - 'tests/visual-smoke.mjs'
       - 'tests/backup-smoke.mjs'
       - 'portable-backup.mjs'
+      - 'restore-photos.mjs'
       - 'visual-labels.mjs'
 permissions:
   contents: read
@@ -25,6 +26,7 @@ jobs:
           node --input-type=module --check < app.js
           node --input-type=module --check < reference-search.js
           node --check tests/visual-smoke.mjs
+          node --check restore-photos.mjs
       - name: Test encrypted portable backups
         run: node tests/backup-smoke.mjs
       - name: Install exact image model library for test (manual only)
