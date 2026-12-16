@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {sealBackup,openBackup,bytesToBase64,base64ToBytes} from '../portable-backup.mjs';
+const pass='example-test-password-2026';
+const fixture={format:'USAMS-portable-1',snapshot:{payload:{assets:[{id:'test',quantity:2}],catalog:[{code:'1',name_tr:'Masa'}]}},files:[{bucket:'room-photos',path:'test/sample.webp',data:bytesToBase64(new Uint8Array([1,2,3,255]))}]};
+const sealed=await sealBackup(fixture,pass);
+assert.deepEqual(await openBackup(sealed,pass),fixture);
+assert.deepEqual(base64ToBytes(fixture.files[0].data),new Uint8Array([1,2,3,255]));
+await assert.rejects(()=>openBackup(sealed,'incorrect-test-password'),/Incorrect/);
+const damaged=sealed.slice();damaged[damaged.length-1]^=1;
+await assert.rejects(()=>openBackup(damaged,pass),/Incorrect/);
+await assert.rejects(()=>sealBackup(fixture,'short'),/12 characters/);
+assert.notDeepEqual(await sealBackup(fixture,pass),sealed);
+console.log('PASS: encrypted backup round-trip, photo bytes, wrong password, tampering, random salt and IV');
