@@ -11,3 +11,18 @@ await assert.rejects(()=>openBackup(damaged,pass),/Incorrect/);
 await assert.rejects(()=>sealBackup(fixture,'short'),/12 characters/);
 assert.notDeepEqual(await sealBackup(fixture,pass),sealed);
 console.log('PASS: encrypted backup round-trip, photo bytes, wrong password, tampering, random salt and IV');
+
+import {photoPlan,restorePhotos} from '../restore-photos.mjs';
+const school='11111111-1111-4111-8111-111111111111',room='22222222-2222-4222-8222-222222222222',photo='33333333-3333-4333-8333-333333333333';
+const path=school+'/'+room+'/sample.webp';
+const bytes=new Uint8Array([82,73,70,70,4,0,0,0,87,69,66,80]);
+const record={id:photo,school_id:school,room_id:room,object_path:path,created_at:'2026-12-16T00:00:00Z',archived:false,caption:''};
+const archive={snapshot:{payload:{rooms:[{id:room,school_id:school}],room_photos:[record],catalog:[]}},files:[{bucket:'room-photos',path,type:'image/webp',data:bytesToBase64(bytes)}]};
+assert.equal(photoPlan(archive).length,1);
+assert.throws(()=>photoPlan({...archive,files:[{...archive.files[0],path:'../sample.webp'}]}),/path/);
+assert.throws(()=>photoPlan({...archive,files:[{...archive.files[0],data:bytesToBase64(new Uint8Array([1,2,3]))}]}),/signature/);
+let stored=null,linked=null;
+const fake={from(table){return {select(){return this},eq(){return this},async maybeSingle(){return {data:table==='rooms'?{id:room,school_id:school}:linked,error:null}},async insert(row){linked=row;return {error:null}}}},storage:{from(){return {async upload(p,b,o){assert.equal(o.upsert,false);assert.equal(p,path);if(stored)return {error:new Error('exists')};stored=b;return {error:null}},async download(){return {data:stored,error:null}}}}}};
+let rr=await restorePhotos(fake,archive);assert.equal(rr.uploaded,1);assert.equal(rr.linked,1);assert.equal(rr.errors.length,0);
+rr=await restorePhotos(fake,archive);assert.equal(rr.uploaded,0);assert.equal(rr.linked,0);assert.equal(rr.skipped,1);
+console.log('PASS: scoped photo restore, invalid path rejection, file signature validation, non-overwriting repeat restore (mock storage)');
