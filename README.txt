@@ -1,26 +1,22 @@
-US-AMS v0.4 — Kullanıma hazırlık sürümü / Release candidate
-Proje: cnogcifbimqdeargfagg
+US-AMS v1.0 — Pilot kullanım / Pilot release
+United Science Asset Management System
+Canlı uygulama: https://ahmet-karasu.github.io/US-AMS/
 
-Bu statik web uygulaması mevcut Supabase projesine bağlıdır. Paket gerçek okul envanter verilerini, kullanıcı parolalarını veya ayrıcalıklı API anahtarlarını içermez. Kullanıcı adı arayüzde kullanılır; girişte username@us-ams.invalid biçiminde Auth hesabına dönüştürülür.
+KULLANIM
+Mevcut yetkili hesabınızla giriş yapın. Kullanıcı adı veya e-posta ile giriş desteklenir. Parolayı kimseyle paylaşmayın.
+Ana panelden oda seçin; demirbaşları katalog kodu veya dört dilde isim ile arayın. Katalog kartı açıklamaları ve mevcut örnek fotoğrafları gösterir. A4 oda listesi tarayıcıdan yazdırılabilir veya PDF olarak kaydedilebilir.
+Fotoğraftan arama cihaz üzerinde çalışır. Sonuçlar öneridir; doğru eşleşmeyi kullanıcı seçer. Modelin ilk kullanımı internet bağlantısı gerektirir.
+Katalog fotoğrafı filtresi ile eksik örnekleri görün. Yönetici lisanslı aday görselleri inceleyip onaylayabilir; 50 KB altında saklanır. Oda fotoğrafları 200 KB altında saklanır.
 
-İLK YÖNETİCİ (henüz oluşturulmadı)
-1. Proje sahibi Supabase Auth > Users sayfasında admin@us-ams.invalid hesabını kendi güçlü parolasıyla oluşturup e-posta doğrulamasını onaylamalıdır. Bu iç e-posta adresi yalnızca kullanıcı adı eşleştirmesi içindir; e-posta alma veya parola sıfırlama için kullanılamaz.
-2. Güvenilir proje yöneticisi Auth hesabının kimliğini public.profiles tablosunda super_admin rolüyle eşleştirmelidir. Bu işlem yalnızca doğrulanmış Auth hesabı oluşturulduktan sonra yapılır. Kendi rolünü yükseltebilen herkese açık kayıt akışı yoktur. Herkese açık Auth kayıtlarını kapatın.
-3. Uygulamada admin kullanıcı adı ve kendi parolanızla giriş yapın. Parolanızı sohbet veya kaynak dosyasında paylaşmayın.
+YÖNETİCİ VE YEDEKLEME
+Yeni kullanıcılar için önce Supabase Auth hesabı oluşturulur, ardından üst yönetici uygulamadaki kullanıcı yetkileri bölümünden uygun okul ve rolü atar. Üst yönetici hesabını ve yetki sınırlarını koruyun.
+Haftalık mantıksal veritabanı yedeklemesi son dört yedeği saklar. Bu yedek aynı projededir ve tek başına bağımsız felaket kurtarma değildir.
+Üst yönetici, dışa aktarma bölümünden şifreli taşınabilir .usams yedeğini indirebilir. En az 12 karakterli bağımsız şifreyi güvenle saklayın; şifre kaybolursa dosya açılamaz. Dosyayı başka güvenli bir konumda saklayın.
+Geri yükleme mevcut temel kayıtların ve fotoğrafların üzerine yazmaz. Auth hesapları, parolalar, tüm geçmiş/denetim kayıtlarının tam otomatik geri yüklenmesi ve yeni bir projeye eksiksiz kurulum bu işlevin kapsamında değildir. Fotoğraf kurtarması kontrollü test ortamında sınanmıştır; gerçek depolama ile uçtan uca test gerekir.
+Özel okul verileri ve gizli anahtarlar açık GitHub deposuna konulmamalıdır.
 
-YAYINLAMA
-HTTPS destekleyen statik web sunucusuna index.html ve app.js yüklenir. Ücretsiz GitHub Pages için örnek GitHub Actions iş akışı dahildir. İş akışı henüz çalıştırılmadı. GitHub Pages ayarlarında GitHub Actions kaynak olarak seçilmelidir. Uygulamanın canlı adresi henüz yoktur. Yerel test: bu dizinde python -m http.server 8080 komutunu çalıştırıp tarayıcıda http://localhost:8080 adresini açın. Supabase ve model/CDN erişimi için internet gerekir.
-
-v0.4 EKLERİ
-- Yöneticiye özel kurum, şehir, okul ekleme; oda ve okul düzenleme; mevcut Auth hesaplarına profil/yetki bağlama.
-- Demirbaş transferi: bütün kayıt adedinin hedef odaya taşınması; okul arası transfer yalnızca üst yönetici; geçmişi ve nedeni sunucuda saklanır. Kısmi adet transferi henüz yok.
-- Katalog bilgi kartı fotoğrafları: yönetici kaynak/lisans bilgisi ile fotoğraf yükleyebilir; 50 KB sınırı; özel depolama. Örnek görsellerin tamamı henüz eklenmedi.
-- 356 katalog kaleminin Türkçe açıklamaları ve İngilizce adları sunucuda mevcut; Arapça ve Sorani çevirilerin tamamlanması gerekiyor.
-- Kontrol havuzu: belirsiz 12 orijinal Excel kaydı; yönetici eşleşmeyi kendisi seçmelidir.
-- JSON dışa aktarma: okul, odalar, demirbaşlar, katalog, bakım/zimmet/sayım, transfer ve oda fotoğrafı meta verileri. Bu dosya ikili fotoğrafları, Auth kullanıcılarını veya tüm DB tablolarını içermez; tam felaket kurtarma yedeği değildir.
-- Görsel arama: CLIP modeli tarayıcıda çalışacak biçimde kodlanmıştır. Kullanıcının arama fotoğrafı Supabase'e yüklenmez. Gerçek cihaz ve fotoğraf doğruluk testleri henüz yapılmadı.
-
-TESTLER
-JavaScript sözdizimi kontrolü geçti. Chromium üzerinde sahte Supabase verisi ile giriş ekranı, giriş akışı, RTL yönü, katalog numarası ve alternatif ad araması, bilgi kartı, transfer akışı ve yönetim menüsü testleri geçti. Bu testler gerçek hesapla giriş, canlı veri yazma veya görüntü tanıma doğruluk testlerinin yerine geçmez. Supabase üzerinde veri sayıları ve RLS kuralları kontrol edildi; güvenlik danışmanı uyarı bildirmedi.
-
-Bu paket nihai üretim sürümü olarak kabul edilmemelidir. İlk yönetici hesabı, gerçek kullanıcı testleri, dört dilde eksiksiz katalog açıklamaları ve fotoğrafları, kısmi transfer, tam yedekleme ve canlı yayınlama eksiktir. Ücretli API yapılandırılmamıştır.
+DOĞRULAMA VE SINIRLAR
+Otomatik sözdizimi ve yedekleme testleri; SQL yetki, okul izolasyonu ve temel kayıt kurtarma testleri yapılmıştır. Gerçek görsel tanıma değerlendirmesi ayrı GitHub Actions iş akışındadır. Model doğruluğu garanti edilmez.
+Örnek fotoğraflar kısmen doğrulanmıştır; eksik olanlar uygulamada işaretlenir. İnsan onayı gerektiren fiziksel sayım verileri kontrol havuzunda kalır.
+Ücretli API veya barındırma hizmeti etkinleştirilmedi. Ücretsiz hizmetlerin kota ve erişim koşullarına tabidir.
+Bu pilot sürüm günlük envanter kullanımına sunulur; eksiksiz fotoğraf koleksiyonu, geniş saha kabul testi ve tam bağımsız otomatik kurtarma tamamlanmış değildir.
