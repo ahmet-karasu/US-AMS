@@ -7,6 +7,9 @@ on:
       - 'app.js'
       - 'reference-search.js'
       - 'tests/visual-smoke.mjs'
+      - 'tests/backup-smoke.mjs'
+      - 'portable-backup.mjs'
+      - 'visual-labels.mjs'
 permissions:
   contents: read
 jobs:
@@ -22,6 +25,8 @@ jobs:
           node --input-type=module --check < app.js
           node --input-type=module --check < reference-search.js
           node --check tests/visual-smoke.mjs
+      - name: Test encrypted portable backups
+        run: node tests/backup-smoke.mjs
       - name: Install exact image model library for test
         run: |
           npm install --no-audit --no-fund --save-exact @xenova/transformers@2.17.2
