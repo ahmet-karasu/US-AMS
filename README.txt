@@ -1,4 +1,4 @@
-US-AMS v1.0 — Pilot kullanım / Pilot release
+US-AMS v1.1 — Pilot kullanım / Pilot release
 United Science Asset Management System
 Canlı uygulama: https://ahmet-karasu.github.io/US-AMS/
 
@@ -6,7 +6,9 @@ KULLANIM
 Mevcut yetkili hesabınızla giriş yapın. Kullanıcı adı veya e-posta ile giriş desteklenir. Parolayı kimseyle paylaşmayın.
 Ana panelden oda seçin; demirbaşları katalog kodu veya dört dilde isim ile arayın. Katalog kartı açıklamaları ve mevcut örnek fotoğrafları gösterir. A4 oda listesi tarayıcıdan yazdırılabilir veya PDF olarak kaydedilebilir.
 Fotoğraftan arama cihaz üzerinde çalışır. Sonuçlar öneridir; doğru eşleşmeyi kullanıcı seçer. Modelin ilk kullanımı internet bağlantısı gerektirir.
-Katalog fotoğrafı filtresi ile eksik örnekleri görün. Yönetici lisanslı aday görselleri inceleyip onaylayabilir; 50 KB altında saklanır. Oda fotoğrafları 200 KB altında saklanır.
+Katalog fotoğrafı filtresi ile eksik örnekleri görün. Yönetici lisanslı aday görselleri inceleyip onaylayabilir; 50 KB altında saklanır. Oda fotoğrafları seçilen oda ekranının üstünden yüklenir ve 200 KB altında saklanır. Ana panelde oda kartının üzerine gelince oda içerikleri görünür.
+Her envanter satırındaki QR düğmesi, adet kadar numaralı etiketi gösterir ve yazdırır. QR cihazda üretilir; bağlantı yetkili giriş sonrası mevcut kayıt bilgilerini açar. Toplu kayıtlardaki numaralı etiketler ayrı demirbaş kayıtları değildir; aynı envanter satırını gösterir.
+İhtiyaçlar menüsünden okul ve oda için katalog kalemi, adet ve not girin. İhtiyaç temin edilmeden stok toplamına katılmaz. Aktifleştirildiğinde tam miktar tek işlemde yeni aktif envanter kaydı olarak ilgili odaya eklenir. Bekleyen kayıt düzenlenebilir veya iptal edilebilir; tamamlanan kayıtlar geçmişte kalır. İhtiyaç kayıtları JSON ve şifreli yedeklere dahil edilir.
 
 YÖNETİCİ VE YEDEKLEME
 Yeni kullanıcılar için önce Supabase Auth hesabı oluşturulur, ardından üst yönetici uygulamadaki kullanıcı yetkileri bölümünden uygun okul ve rolü atar. Üst yönetici hesabını ve yetki sınırlarını koruyun.
