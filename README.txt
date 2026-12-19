@@ -1,4 +1,4 @@
-US-AMS v1.1 — Pilot kullanım / Pilot release
+US-AMS v1.2 — Pilot kullanım / Pilot release
 United Science Asset Management System
 Canlı uygulama: https://ahmet-karasu.github.io/US-AMS/
 
@@ -10,8 +10,11 @@ Katalog fotoğrafı filtresi ile eksik örnekleri görün. Yönetici lisanslı a
 Her envanter satırındaki QR düğmesi, adet kadar numaralı etiketi gösterir ve yazdırır. QR cihazda üretilir; bağlantı yetkili giriş sonrası mevcut kayıt bilgilerini açar. Toplu kayıtlardaki numaralı etiketler ayrı demirbaş kayıtları değildir; aynı envanter satırını gösterir.
 İhtiyaçlar menüsünden okul ve oda için katalog kalemi, adet ve not girin. İhtiyaç temin edilmeden stok toplamına katılmaz. Aktifleştirildiğinde tam miktar tek işlemde yeni aktif envanter kaydı olarak ilgili odaya eklenir. Bekleyen kayıt düzenlenebilir veya iptal edilebilir; tamamlanan kayıtlar geçmişte kalır. İhtiyaç kayıtları JSON ve şifreli yedeklere dahil edilir.
 
+OKUL LOGOLARI
+Okul yönetiminde yeni okul oluştururken veya mevcut okulun Logo ekle / değiştir düğmesiyle PDF, PNG, JPG veya WEBP yükleyin (en fazla 8 MB). PDF ilk sayfası tarayıcıda raster logoya dönüştürülür; kenar boşluğu kırpılır. Logo ilgili okulun tüm A4 oda raporlarında kullanılır, boşsa US işareti kalır. Logo verisi okul kaydıyla birlikte veritabanı/JSON yedeklerine dahil edilir. PDF dönüşümü ilk kullanımda internet bağlantısı ve PDF.js kütüphanesi gerektirir.
+
 YÖNETİCİ VE YEDEKLEME
-Yeni kullanıcılar için önce Supabase Auth hesabı oluşturulur, ardından üst yönetici uygulamadaki kullanıcı yetkileri bölümünden uygun okul ve rolü atar. Üst yönetici hesabını ve yetki sınırlarını koruyun.
+Yeni kullanıcılar için önce Supabase Auth hesabı oluşturulur, ardından üst yönetici uygulamadaki kullanıcı yetkileri bölümünden uygun okul ve rolü atar. Her kullanıcıya ayrı Auth hesabı bağlanabilir; aynı okula birden çok okul yöneticisi atanabilir. Yalnızca gerekli kişilere genel yönetici yetkisi verin. Üst yönetici hesabını ve yetki sınırlarını koruyun.
 Haftalık mantıksal veritabanı yedeklemesi son dört yedeği saklar. Bu yedek aynı projededir ve tek başına bağımsız felaket kurtarma değildir.
 Üst yönetici, dışa aktarma bölümünden şifreli taşınabilir .usams yedeğini indirebilir. En az 12 karakterli bağımsız şifreyi güvenle saklayın; şifre kaybolursa dosya açılamaz. Dosyayı başka güvenli bir konumda saklayın.
 Geri yükleme mevcut temel kayıtların ve fotoğrafların üzerine yazmaz. Auth hesapları, parolalar, tüm geçmiş/denetim kayıtlarının tam otomatik geri yüklenmesi ve yeni bir projeye eksiksiz kurulum bu işlevin kapsamında değildir. Fotoğraf kurtarması kontrollü test ortamında sınanmıştır; gerçek depolama ile uçtan uca test gerekir.
